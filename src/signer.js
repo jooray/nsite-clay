@@ -250,14 +250,14 @@ export class Nip46Signer {
     return Nip46Signer._probes?.get(relays.join(","))?.live || relays;
   }
 
-  static nostrconnect({ relays, name = "nsite-clay", url = "", perms = DEFAULT_PERMS } = {}) {
+  static nostrconnect({ relays, name = "nsite-clay", url = "", image = "", perms = DEFAULT_PERMS } = {}) {
     relays = Nip46Signer.liveRelays(relays);
     const clientSecret = generateSecretKey();
     const clientPubkey = getPublicKey(clientSecret);
     const secret = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
     // URLSearchParams writes a space as "+", which Amber shows literally
     // ("Private+page"). %20 is read as a space by every signer.
-    const uri = createNostrConnectURI({ clientPubkey, relays, secret, perms, name, url })
+    const uri = createNostrConnectURI({ clientPubkey, relays, secret, perms, name, url, ...(image ? { image } : {}) })
       .replace(/([?&]name=)([^&]*)/, (_, k, v) => k + v.replace(/\+/g, "%20"));
 
     const abort = new AbortController();

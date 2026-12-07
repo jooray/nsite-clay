@@ -364,6 +364,11 @@ Ranked by how much you have to trust the page in front of you:
 - **NIP-07 browser extension.** The key never enters the page.
 - **Amber or another NIP-46 remote signer.** The key never enters the browser at all. The page
   shows a `nostrconnect://` QR and deep link, and every signature is approved on your phone.
+  The link carries the page's title as the app name and its icon as `image`, so Amber shows
+  both on the approval screen and in its connected-apps list. The icon is the page's largest
+  `<link rel="apple-touch-icon">` or PNG `<link rel="icon">`, resolved to an absolute URL (the
+  phone downloads it, so it must be public; `data:` URLs and SVGs are skipped). Set it yourself
+  with `nc:app-icon="https://example.com/icon.png"` on `<html>`, or `nc:app-icon="off"` to send none.
   This is the right default for a document served from a gateway you do not control.
 - **Typing a key.** `nsec1…`, 64 hex characters, or a NIP-49 `ncryptsec1…` with its password.
   The key stays in that tab: in memory, and for an hour in the tab's `sessionStorage` so the

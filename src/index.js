@@ -8,7 +8,7 @@
 // There is no backend. The relays hold the manifest, the Blossom servers hold
 // the bytes, and the browser does everything in between.
 import { SimplePool, verifyEvent, nip19 } from "nostr-tools";
-import { readConfig, siteAddress, siteKind, toHex } from "./config.js";
+import { readConfig, siteAddress, siteKind, toHex, appIcon } from "./config.js";
 import { LocalSigner, Nip07Signer, Nip46Signer } from "./signer.js";
 import { fetchVerified, has, hashBytes, hashText, signUploads, uploadAll } from "./blossom.js";
 import { aggregateHash, buildManifest, buildSnapshot, manifestPaths, manifestServers, pathKnown } from "./manifest.js";
@@ -163,6 +163,7 @@ class NsiteClay extends EventTarget {
     const { uri, promise, cancel } = Nip46Signer.nostrconnect({
       relays: relays || this.cfg.signerRelays,
       name: (this.doc.title || "nsite-clay").slice(0, 40),
+      image: appIcon(this.doc, this.cfg),
     });
     const ready = promise.then((signer) => { this.signer = signer; this._afterLogin(); return this.pubkey; });
     this._emit("nsiteclay:connect-uri", { uri });

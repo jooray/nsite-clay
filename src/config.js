@@ -53,6 +53,9 @@ export function readConfig(doc = document) {
     servers: list(attr("nc:servers"), DEFAULT_SERVERS),
     // Where the NIP-46 handshake happens, which is not where the site lives.
     signerRelays: list(attr("nc:signer-relays"), DEFAULT_SIGNER_RELAYS),
+    // The icon the signer shows next to the app name. Empty means "look at the
+    // page's own <link rel=icon>"; "off" sends none. See appIcon().
+    appIcon: (attr("nc:app-icon") || "").trim(),
     // nsite addressing: empty name => root site (kind 15128), else named (35128)
     site: (attr("nc:site") || "").trim(),
     path: (attr("nc:path") || "/index.html").trim(),
@@ -81,4 +84,37 @@ export function siteKind(cfg) { return cfg.site ? 35128 : 15128; }
 
 export function siteAddress(cfg) {
   return `${siteKind(cfg)}:${cfg.owner}:${cfg.site}`;
+}
+
+// The picture a signer (Amber) shows on its approval screen. The phone downloads
+// it itself, so it has to be an absolute http(s) URL anyone can fetch: a data:
+// URL cannot be sent usefully and an SVG is not drawn by Android's bitmap
+// decoders. nc:app-icon wins; otherwise the page's largest PNG/apple-touch
+// icon. Returns "" when there is nothing suitable, and the URI then has no
+// image parameter at all.
+export function appIcon(doc = document, cfg = {}) {
+  const base = doc.location?.href || doc.baseURI;
+  const abs = (href) => {
+    try {
+      const u = new URL(String(href || "").trim(), base);
+      return /^https?:$/.test(u.protocol) ? u.href : "";
+    } catch { return ""; }
+  };
+  if (/^off$/i.test(cfg.appIcon || "")) return "";
+  if (cfg.appIcon) return abs(cfg.appIcon);
+  let best = "", bestScore = -1;
+  for (const l of doc.querySelectorAll("link[rel][href]")) {
+    const rel = l.getAttribute("rel").toLowerCase().split(/\s+/);
+    const touch = rel.includes("apple-touch-icon") || rel.includes("apple-touch-icon-precomposed");
+    if (!touch && !rel.includes("icon")) continue;
+    const href = l.getAttribute("href");
+    const url = abs(href);
+    if (!url) continue;
+    const type = (l.getAttribute("type") || "").toLowerCase();
+    if (type.includes("svg") || /\.svg(\?|#|$)/i.test(new URL(url).pathname + new URL(url).search)) continue;
+    const size = Math.max(0, ...String(l.getAttribute("sizes") || "").split(/\s+/).map((x) => parseInt(x, 10) || 0));
+    const score = (touch ? 100000 : 0) + size;
+    if (score > bestScore) { best = url; bestScore = score; }
+  }
+  return best;
 }
