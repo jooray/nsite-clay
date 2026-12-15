@@ -1,6 +1,6 @@
 // Routstr is the payment service as well as the inference endpoint. There is no
 // discovery or automatic failover here: the owner chooses who receives a request.
-export const AI_DEFAULTS = Object.freeze({ mode: "routstr", base: "https://routstr.cypherpunk.today/v1", model: "deepseek-v4-1-flash-1017",
+export const AI_DEFAULTS = Object.freeze({ mode: "routstr", base: "https://routstr.cypherpunk.today/v1", model: "deepseek-v4-1-flash-1214",
   imageModel: "qwen-image-2-1-turbo", pictures: 4 });
 const STORAGE = "nsite-clay.ai";
 export const MAX_PICTURES = 8;

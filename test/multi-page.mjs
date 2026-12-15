@@ -359,7 +359,7 @@ try {
   await mockAiAccount(page, { balance: 1000000 });
   const QWEN = { id: "qwen-image-2-1-turbo", architecture: { output_modalities: ["image"] }, sats_pricing: { image_output: 24.33 } };
   await page.route("https://routstr.cypherpunk.today/v1/models", (route) => route.fulfill({ contentType: "application/json",
-    body: JSON.stringify({ data: [{ id: "deepseek-v4-1-flash-1017", sats_pricing: { prompt: .000439, completion: .001756 } }, QWEN] }) }));
+    body: JSON.stringify({ data: [{ id: "deepseek-v4-1-flash-1214", sats_pricing: { prompt: .000439, completion: .001756 } }, QWEN] }) }));
   const square = await page.evaluate(() => {
     const c = document.createElement("canvas"); c.width = 320; c.height = 180;
     const x = c.getContext("2d"); x.fillStyle = "#c96"; x.fillRect(0, 0, 320, 180); return c.toDataURL("image/png").split(",")[1];

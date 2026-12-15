@@ -210,7 +210,7 @@ try {
   const QWEN = { id: "qwen-image-2-1-turbo", architecture: { output_modalities: ["image"] },
     sats_pricing: { image_output: 24.33 }, image_pricing: { max_usd: 0.02, tiers: [], default_resolution: "1K" } };
   await pic.route("https://routstr.cypherpunk.today/v1/models", (route) => route.fulfill({ contentType: "application/json",
-    body: JSON.stringify({ data: [{ id: "deepseek-v4-1-flash-1017", sats_pricing: { prompt: .000439, completion: .001756 } }, QWEN] }) }));
+    body: JSON.stringify({ data: [{ id: "deepseek-v4-1-flash-1214", sats_pricing: { prompt: .000439, completion: .001756 } }, QWEN] }) }));
   const drawn = [];
   await pic.route("https://routstr.cypherpunk.today/v1/image/generate", (route) => {
     drawn.push(route.request().postDataJSON());
@@ -293,7 +293,7 @@ try {
   const imageRoutes = async (page, log) => {
     await mockAiAccount(page, { balance: 1000000 });
     await page.route("https://routstr.cypherpunk.today/v1/models", (route) => route.fulfill({ contentType: "application/json",
-      body: JSON.stringify({ data: [{ id: "deepseek-v4-1-flash-1017", sats_pricing: { prompt: .000439, completion: .001756 } }, QWEN] }) }));
+      body: JSON.stringify({ data: [{ id: "deepseek-v4-1-flash-1214", sats_pricing: { prompt: .000439, completion: .001756 } }, QWEN] }) }));
     await page.route("https://routstr.cypherpunk.today/v1/image/generate", (route) => {
       log.push(route.request().postDataJSON());
       route.fulfill({ contentType: "application/json", body: JSON.stringify({ images: [squares[(log.length - 1) % squares.length]] }) });

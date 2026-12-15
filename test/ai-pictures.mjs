@@ -10,7 +10,7 @@ const NSEC = "nsec1064etpv2gs3ttywm7w5enrqdssdg6dawz9fxz0vs34ac545l6jfqk3987y";
 const NODE = "https://routstr.cypherpunk.today/v1";
 const QWEN = { id: "qwen-image-2-1-turbo", enabled: true, architecture: { output_modalities: ["image"] },
   sats_pricing: { image_output: 24.33 }, image_pricing: { max_usd: 0.02, tiers: [{ resolution: "1K", usd: 0.02 }], default_resolution: "1K" } };
-const TEXT = { id: "deepseek-v4-1-flash-1017", sats_pricing: { prompt: .000439, completion: .001756 } };
+const TEXT = { id: "deepseek-v4-1-flash-1214", sats_pricing: { prompt: .000439, completion: .001756 } };
 const PAGE = '<!DOCTYPE html><html><head><title>Bike workshop</title><style>body{font-family:system-ui;margin:2rem}img{width:100%}</style></head><body><main><section><h1>A bike workshop</h1><p>Bring your bike on Saturday.</p><img nc:crop="16:9" alt="The workshop bench" nc:prompt="A wooden workshop bench with bicycle tools, warm morning light"><img nc:crop="1:1" alt="A pump"></section></main></body></html>';
 
 const server = createServer((req, res) => {
@@ -285,7 +285,7 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll("dialog.nc-ui")].at(-1).querySelectorAll("datalist option").length === 2);
     assert.equal(await dialog.locator(".nc-ai-provider .nc-hint").filter({ hasText: "about 24.33 sats each" }).count(), 1, "the picture price is not shown");
     const listed = await dialog.evaluate((d) => [...d.querySelectorAll("datalist")].map((l) => [...l.options].map((o) => o.value)));
-    assert.deepEqual(listed, [["deepseek-v4-1-flash-1017"], ["qwen-image-2-1-turbo"]], JSON.stringify(listed));
+    assert.deepEqual(listed, [["deepseek-v4-1-flash-1214"], ["qwen-image-2-1-turbo"]], JSON.stringify(listed));
     // Our node's model means nothing to somebody else's endpoint.
     await dialog.locator("select").first().selectOption("byok");
     assert.equal(await model.inputValue(), "");
