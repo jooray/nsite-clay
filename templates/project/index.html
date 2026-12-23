@@ -246,8 +246,8 @@
             <p editable="single-line">The manifest carries one signature, so there is no shared editing and no per-visitor content.</p>
           </li>
           <li>
-            <h3 editable="single-line">No conflict detection</h3>
-            <p editable="single-line">A replaceable event has no compare-and-swap. Two devices editing the same page will quietly lose one side's work.</p>
+            <h3 editable="single-line">Conflicts are not merged</h3>
+            <p editable="single-line">When two devices edit the same page, the second save is refused at the page's nsite address. On a custom domain it replaces the first one without a warning.</p>
           </li>
           <li>
             <h3 editable="single-line">The gateway is trusted for the first byte</h3>

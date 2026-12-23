@@ -112,9 +112,9 @@ from under you. Nobody should have to know what a hard refresh is.
 
 One key writes the document, so there is no shared editing and no per-visitor content.
 
-There is no conflict detection either. A replaceable event has no compare-and-swap, which
-means two devices editing the same page will quietly lose one side's work. Re-read before you
-publish, and do not treat this as a collaboration tool.
+Conflicts are not merged either. When two devices edit the same page, the second save is refused
+at the page's nsite address, but on a custom domain it replaces the first one without a warning.
+Re-read before you publish, and do not treat this as a collaboration tool.
 
 The gateway is trusted for the first byte. Sub-resources are hash-checked against the
 manifest and every event is signature-checked, but the entry document cannot verify itself,

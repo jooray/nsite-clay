@@ -117,8 +117,9 @@ without executing anything.
 row in somebody's users table.
 
 **One key writes the document.** There is no shared editing, no per-visitor
-content, and no conflict resolution. Two devices editing at once will lose one
-side's work. Say this early rather than building toward it.
+content, and no merging. When two devices edit at once, the second save is
+refused at the canonical nsite address and replaces the first one on a custom
+domain. Say this early rather than building toward it.
 
 ### Two places to put things
 
@@ -1015,9 +1016,11 @@ change the page in front of them, and nothing they do reaches anyone else.
 Anything that needs a stranger's input to be recorded belongs on relays, as a
 Nostr event they sign themselves, not in the document.
 
-**No conflict detection.** Two devices editing under one key will lose one
-side's work. Version history means it can be recovered, not that it cannot
-happen.
+**Conflicts are never merged, and only sometimes caught.** At the canonical nsite
+address, with `nc:autoreload` on, a save stops if a newer version was published
+after this copy was opened, and the editor reloads and makes the change again.
+On a custom domain, with autoreload off, or when two saves land within seconds,
+the later one replaces the earlier. Version history then has the other side's work.
 
 **Every save republishes the whole document.** This is the real budget. A page
 that saves on every keystroke, or one that grows without bound because a script
@@ -1224,8 +1227,8 @@ alongside the document.
   `cdn.hzrd149.com` no longer does. Do not publish a site to `blossom.primal.net`: it ignores
   the uploaded type and serves CSS as `text/plain`, which a browser will not apply.
 - **`relay.damus.io` has been unreliable.** Do not put it first.
-- **One key, no conflict detection.** Two devices editing at once lose one side's
-  work.
+- **One key, no merging.** When two devices edit at once, the second save is
+  refused at the canonical nsite address and replaces the first elsewhere.
 - **The gateway is trusted for the first byte.** Everything the document loads
   afterwards is hash-checked and every event is signature-checked, but the entry
   document cannot verify itself. Running a local gateway removes the trust.

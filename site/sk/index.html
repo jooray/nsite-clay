@@ -18,7 +18,10 @@
 <link rel="icon" href="/nsite-clay-mark.svg">
 <meta property="og:title" content="nsite-clay">
 <meta property="og:description" content="Nsite, ktorý sa upravuje sám. Jeden HTML súbor na Nostri, ktorý sa sám upraví aj znovu zverejní.">
-<meta property="og:image" content="/nsite-clay.png">
+<meta property="og:image" content="https://nsite-clay.cypherpunk.today/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script src="/site.js"></script>
 <script src="/nostr-live.js" defer></script>
 <script src="/site-news.js" defer></script>
@@ -239,7 +242,7 @@ npx nsite-clay deploy mysite --bunker="bunker://…"</pre>
           <h2 editable="single-line">Čo to nerobí.</h2>
           <ul class="limits">
             <li><strong>Stránku zapisuje jediný kľúč.</strong> Žiadne spoločné úpravy a žiadny obsah zvlášť pre každého návštevníka.</li>
-            <li><strong>Keď upravuješ z dvoch zariadení naraz, jedna strana sa stratí.</strong> Konflikt sa nedá zistiť.</li>
+            <li><strong>Neupravuj z dvoch zariadení naraz.</strong> Na nsite adrese stránka druhé uloženie odmietne, načítaš ju znova a zmenu zopakuješ. Na vlastnej doméne druhé uloženie prepíše prvé bez upozornenia.</li>
             <li><strong>Pri prvom bajte musíš veriť gatewayu.</strong> Všetko po ňom sa overuje hashom.</li>
             <li><strong>Žiadny kód na serveri.</strong> Ak tvoj projekt potrebuje backend, toto nie je ten nástroj.</li>
           </ul>

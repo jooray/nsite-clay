@@ -247,6 +247,7 @@ th { font-family: var(--display); font-weight: 700; }
 .foot { padding: 3rem 0 4rem; color: var(--wall-dim); font-size: .92rem; }
 .foot a { color: var(--wall-ink); }
 .foot p { max-width: 62ch; }
+.foot .nc-credit { color: var(--wall-dim); }   /* the template credit line, here printed on the wall */
 
 /* ---- forms (publisher and the sign-in dialog) ---------------------------- */
 label { font-weight: 700; font-size: .92rem; }
@@ -301,4 +302,6 @@ dialog::backdrop { background: rgba(14, 8, 24, .72); }
 @media (max-width: 40rem) {
   body { font-size: 1.02rem; }
   .flyer { transform: none; }
+  /* headings fill the sheet here, so the pin moves up to its top edge, off the words */
+  .flyer[data-fix="pin"]::before { top: -.35rem; }
 }
