@@ -61,13 +61,13 @@
     "@noble/hashes": "^1.7.1",
     "hyper-undo": "0.6.0",
     "nostr-tools": "^2.10.4",
-    "parse5": "8.0.1",
+    "parse5": "8.1.1",
     "qrcode-generator": "^1.5.2",
     "quickcrop": "1.2.0",
-    "ws": "^8.18.0"
+    "ws": "^8.23.4"
   },
   "devDependencies": {
-    "dompurify": "^3.4.15",
+    "dompurify": "^3.5.2",
     "esbuild": "^0.24.2",
     "playwright": "1.62.1"
   },
