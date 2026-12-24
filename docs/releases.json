@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.4.4",
+    "released": "2026-12-24",
+    "notes": [
+      "This is a security update. The parts that clean up text you paste and read your page before saving it had known weaknesses, and they now use the fixed versions. Nothing about editing changes.",
+      "If you use the AI helper and have not picked a model yourself, it now uses a newer one."
+    ]
+  },
+  {
     "version": "0.4.3",
     "released": "2026-12-07",
     "notes": [
