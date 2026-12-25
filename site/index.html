@@ -242,7 +242,7 @@ npx nsite-clay deploy mysite --bunker="bunker://…"</pre>
           <h2 editable="single-line">What it does not do.</h2>
           <ul class="limits">
             <li><strong>One key writes the page.</strong> No shared editing and no per-visitor content.</li>
-            <li><strong>Do not edit on two devices at once.</strong> At the page's nsite address the second save is refused, and you reload and make that change again. On your own domain it replaces the first one without a warning.</li>
+            <li><strong>Do not edit on two devices at once.</strong> The second save is refused, and you reload the page and make that change again. Two saves within the same few seconds can still overwrite each other.</li>
             <li><strong>The gateway is trusted for the first byte.</strong> Everything after it is checked by hash.</li>
             <li><strong>No server code.</strong> If your project needs a backend, this is the wrong tool.</li>
           </ul>

@@ -121,9 +121,9 @@ Every save is kept. History lists them all, you can read any one of them in a ne
 restoring an old one files another version rather than throwing the current one away. Change
 your mind, then change it back.
 
-Two devices editing the same page are not merged. At the page's nsite address the second save is
-refused and you make the change again. On your own domain it replaces the first one without a
-warning. Finish on one machine before you start on another.
+Two devices editing the same page are not merged. The second save is refused, and you
+reload and make the change again. Two saves within the same few seconds can still overwrite each
+other. Finish on one machine before you start on another.
 
 ## Where it lives
 

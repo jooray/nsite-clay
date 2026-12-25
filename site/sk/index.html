@@ -242,7 +242,7 @@ npx nsite-clay deploy mysite --bunker="bunker://…"</pre>
           <h2 editable="single-line">Čo to nerobí.</h2>
           <ul class="limits">
             <li><strong>Stránku zapisuje jediný kľúč.</strong> Žiadne spoločné úpravy a žiadny obsah zvlášť pre každého návštevníka.</li>
-            <li><strong>Neupravuj z dvoch zariadení naraz.</strong> Na nsite adrese stránka druhé uloženie odmietne, načítaš ju znova a zmenu zopakuješ. Na vlastnej doméne druhé uloženie prepíše prvé bez upozornenia.</li>
+            <li><strong>Neupravuj z dvoch zariadení naraz.</strong> Stránka druhé uloženie odmietne, načítaš ju znova a zmenu zopakuješ. Ak uložíš na oboch v priebehu pár sekúnd, jedna zmena môže prepísať druhú.</li>
             <li><strong>Pri prvom bajte musíš veriť gatewayu.</strong> Všetko po ňom sa overuje hashom.</li>
             <li><strong>Žiadny kód na serveri.</strong> Ak tvoj projekt potrebuje backend, toto nie je ten nástroj.</li>
           </ul>

@@ -774,10 +774,10 @@ Full attribute and API reference: **[docs/RUNTIME-API.md](docs/RUNTIME-API.md)**
 
 - **One key writes the document.** The manifest carries one signature. There is no shared
   editing and no per-visitor content.
-- **Conflicts are never merged, and only sometimes caught.** At the page's canonical nsite address,
-  with `nc:autoreload` on, a save stops if a newer version was published after this copy was
-  opened: the second editor reloads and makes the change again. On a custom domain, or with
-  autoreload off, the second save replaces the first without a word. A replaceable event has no
+- **Conflicts are never merged, and only sometimes caught.** A save stops if a newer version was
+  published after this copy was opened, at the page's nsite address and on a custom domain alike:
+  the second editor reloads and makes the change again. With `nc:autoreload="false"` there is no
+  such check, and the second save replaces the first without a word. A replaceable event has no
   compare-and-swap, so two saves within the same few seconds can pass each other anywhere. Do not
   treat it as a collaboration tool.
 - **The gateway is trusted for the first byte.** Sub-resources are hash-checked against the

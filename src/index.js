@@ -470,10 +470,12 @@ class NsiteClay extends EventTarget {
       // table says what this path is now; the bytes this tab was served say what
       // it started from. Neither, and somebody else's save would be lost.
       const now = live[this.cfg.path];
-      if (now && this._servedHash && now !== this._servedHash && now !== this._ownHash) {
+      if (await this._supersededBy(now)) {
         throw new Error(
           "A newer version of this page was published after this copy was opened, so nothing " +
-          "was published. Reload the page to get it, then make the change again.");
+          "was published. Reload the page to get it, then make the change again." +
+          (this.onCanonicalHost() ? "" : " If the old text comes back after a reload, this " +
+            "address is still serving an old copy: edit the page at its nsite address."));
       }
       const changed = Object.keys(expect).filter((p) => live[p] !== expect[p]);
       if (changed.length) {
@@ -549,6 +551,36 @@ class NsiteClay extends EventTarget {
       this._set("error", { error: String(err) });
       throw err;
     }
+  }
+
+  // Whether `now`, the hash the manifest gives for this path, is somebody
+  // else's work that this tab has not seen.
+  //
+  // At the canonical address the gateway serves the published bytes as they
+  // are, so bytes that differ from the manifest are an old copy. Anywhere else
+  // that is not certain: a proxy in front of a custom domain may rewrite the
+  // HTML, and a local copy may never have been published at all. Refusing on
+  // the difference alone would lock those out for good, so there it takes
+  // evidence: the manifest has moved since this page opened, or the bytes it
+  // was opened from are an earlier version of it, which is what a cache in
+  // front of the domain hands back.
+  async _supersededBy(now) {
+    const served = this._servedHash;
+    if (!now || !served || now === served || now === this._ownHash) return false;
+    if (this.onCanonicalHost()) return true;
+    const opened = this._bootManifest && manifestPaths(this._bootManifest)[this.cfg.path];
+    if (opened && opened !== now) return true;
+    return this._wasPublished(served);
+  }
+
+  // Whether `hash` was ever this path's published version. A sealed page has
+  // no history; its manifest names the versions it replaced instead.
+  async _wasPublished(hash) {
+    const { path } = this.cfg;
+    const named = [this._bootManifest, this._manifest].filter(Boolean);
+    if (named.some((m) => manifestPaths(m)[path] === hash || retiredOf(m).some((r) => r.hash === hash))) return true;
+    const history = await this.versions(500).catch(() => []);
+    return history.some((v) => manifestPaths(v)[path] === hash);
   }
 
   // Which retired versions this save names, and which it deletes. The version
@@ -854,12 +886,14 @@ class NsiteClay extends EventTarget {
     if (!this.cfg.owner || !this.cfg.autoreload) return;
     // Only the published document at its canonical address has an update
     // channel. A local copy, a fork on another host, or a file opened from disk
-    // is a different artifact, not an outdated version of this one.
-    if (!this.onCanonicalHost()) return;
+    // is a different artifact, not an outdated version of this one. A custom
+    // domain looks the same from here, so it gets no notice and no reload, but
+    // what it was served is still noted: a save compares it, see _supersededBy.
+    const canonical = this.onCanonicalHost();
     this._watchedAt = Date.now();
     // Back and Forward can hand back the page from memory, as it was, and
     // nothing above runs again for it. Ask the relays what is current instead.
-    this.doc.defaultView?.addEventListener("pageshow", (e) => {
+    if (canonical) this.doc.defaultView?.addEventListener("pageshow", (e) => {
       if (!e.persisted) return;
       this._watchedAt = Date.now();
       this.currentManifest().then((ev) => { if (ev) this._onManifest(ev); }).catch(() => {});
@@ -877,6 +911,7 @@ class NsiteClay extends EventTarget {
         this._servedHash = hashText(await res.text());
       } catch { return; }
     }
+    if (!canonical) return;
     const f = this.cfg.site
       ? { kinds: [35128], authors: [this.cfg.owner], "#d": [this.cfg.site] }
       : { kinds: [15128], authors: [this.cfg.owner] };

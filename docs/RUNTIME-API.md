@@ -30,7 +30,7 @@ carrying a `ready` promise. Everything else is safe once that resolves.
 | `nc:site` | no | nsite `d` tag. Absent means the root site (kind 15128); set means a named site (kind 35128), 1 to 13 characters of `[a-z0-9-]` |
 | `nc:path` | no | this document's path inside the manifest. Default `/index.html` |
 | `autosave` | no | save once edits settle (2.5 s debounce, 15 s throttle). `⌘S` / `Ctrl+S` works either way |
-| `nc:autoreload` | no | `"false"` stops the document watching its manifest for newer versions |
+| `nc:autoreload` | no | `"false"` stops the document watching its manifest for newer versions, and saves stop checking for them |
 | `nc:runtime-owner` | no | whose runtime this page will offer to upgrade to. Default is the project's own key; `"off"` never looks |
 | `nc:watch-dom` | no | count any DOM change as an edit, not only typing. Off by default: a page that redraws itself would be permanently unsaved |
 
@@ -374,8 +374,9 @@ await nc.pages.newPage({ ai })       // the dialog; publishes and opens the page
 ## Old copies in the browser's cache
 
 A gateway serves pages with a cache lifetime (an hour on nsite.lol, and the site has no say in it),
-so after a save the plain address of a page, or Back, can show it as it was. At its canonical
-address, unless `nc:autoreload="false"`, the runtime handles four cases:
+so after a save the plain address of a page, or Back, can show it as it was. Unless
+`nc:autoreload="false"`, the runtime handles four cases. The first three need the page's canonical
+address; the last also works on a custom domain:
 
 - **An old copy as the page opens.** It compares the bytes the browser holds for this address (not a
   fresh fetch, which would always look current) with the manifest. When they differ and nothing is
@@ -404,6 +405,19 @@ address, unless `nc:autoreload="false"`, the runtime handles four cases:
 - **A save from an old copy.** It is refused when the manifest names bytes for this path that this
   tab was neither served nor saved itself, because publishing it would put the old text back over
   the new.
+
+  On any other host, a custom domain included, different bytes alone prove nothing: a proxy may
+  rewrite the HTML, and a local copy may never have been published. There the save is refused when
+  the manifest has changed since the page opened, or when the bytes the tab was served are an
+  earlier version of the page, found in the manifests it has read or in the version history. That
+  second case is a cache in front of the domain that still serves the old page. A reload brings the
+  old page back until that cache expires, so the message points to the nsite address.
+
+  If the served bytes match no known version and the manifest has not changed since the page
+  opened, the save goes through. So a page that is both rewritten by a proxy and served from an old
+  cache can still overwrite a newer version. The check uses what the relays return: when none of
+  them has the newer version yet, the save cannot know about it, at either address. The check is
+  part of the engine, so a published page gets it when its owner takes an update.
 
 ## Upgrading a published page
 
